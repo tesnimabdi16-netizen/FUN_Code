@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arcade">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snakebite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+
+    <aside class="panel">
+      <h1 class="logo">Snake<br>bite</h1>
+
+      <dl class="scores">
+        <div class="score-card"><dt>Score</dt><dd id="score">0</dd></div>
+        <div class="score-card"><dt>Best</dt><dd id="best">0</dd></div>
+      </dl>
+
+      <div class="actions">
+        <button class="btn btn-solid" id="pause-btn" data-action="pause" disabled>Pause</button>
+        <button class="btn" data-action="restart">Restart</button>
+        <button class="btn" id="settings-btn">Settings</button>
+      </div>
+
+      <p class="keys">Arrows / WASD steer<br>Space pauses</p>
+    </aside>
+
+    <!-- data-state is changed by script.js; CSS shows the matching screen -->
+    <div class="board-wrap" id="board-wrap" data-state="start">
+      <canvas id="board"></canvas>
+
+      <section class="screen" id="screen-start">
+        <p class="tagline">Eat green. Dodge the rot.</p>
+        <ul class="legend">
+          <li><i class="dot dot-good"></i>Green apple: +1 point, grow by one</li>
+          <li><i class="dot dot-rot"></i>Rotten apple: instant game over</li>
+        </ul>
+        <p class="hint">On mobile, swipe the board to steer.</p>
+        <button class="btn btn-solid" data-action="start">Start game</button>
+      </section>
+
+      <section class="screen" id="screen-paused">
+        <h2 class="screen-title">Paused</h2>
+        <button class="btn btn-solid" data-action="resume">Resume</button>
+      </section>
+
+      <section class="screen" id="screen-gameover">
+        <h2 class="screen-title screen-title-bad">Game over</h2>
+        <p class="reason" id="reason"></p>
+        <p class="final">Score <strong id="final-score">0</strong></p>
+        <p class="badge" id="new-best" hidden>New best score!</p>
+        <button class="btn btn-solid" data-action="restart">Play again</button>
+      </section>
+    </div>
+
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title">Settings</h2>
+
+      <div class="setting">
+        <span class="setting-name">Theme</span>
+        <div class="seg" data-setting="theme">
+          <button type="button" data-value="arcade">Arcade</button>
+          <button type="button" data-value="sunset">Sunset</button>
+          <button type="button" data-value="ice">Ice</button>
+          <button type="button" data-value="paper">Paper</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <span class="setting-name">Snake speed</span>
+        <div class="seg" data-setting="speed">
+          <button type="button" data-value="slow">Slow</button>
+          <button type="button" data-value="normal">Normal</button>
+          <button type="button" data-value="fast">Fast</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <span class="setting-name">Walls</span>
+        <div class="seg" data-setting="walls">
+          <button type="button" data-value="solid">Deadly</button>
+          <button type="button" data-value="wrap">Wrap around</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <span class="setting-name">Grid lines</span>
+        <div class="seg" data-setting="grid">
+          <button type="button" data-value="on">On</button>
+          <button type="button" data-value="off">Off</button>
+        </div>
+      </div>
+
+      <button class="btn btn-solid" value="done">Done</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
