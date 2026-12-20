@@ -1,0 +1,10 @@
+{
+    "name": "Luna",
+    "coins": 100,
+    "hunger": 85,
+    "happiness": 100,
+    "cleanliness": 100,
+    "energy": 100,
+    "decorations": [],
+    "total_games": 0
+}

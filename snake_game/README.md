@@ -18,7 +18,7 @@ Eat the green apples to grow. Touch a rotten one and it's game over.
 ## Controls
 
 | Action | Keys |
-| --- | --- |
+| -------- | --------- |
 | Move | Arrow keys or W A S D |
 | Pause / Resume | Space |
 | Mobile | Swipe on the board |
@@ -46,8 +46,8 @@ The snake is an array of `{x, y}` cells with the head first. Every tick the head
 
 - Sound effects and a mute toggle
 - Particle burst when eating an apple
-- Difficulty modes (speed, number of rotten apples)
-- Wrap-around walls mode
+- Difficulty modes (speed, number of rotten apples)[working on it]
+- Wrap-around walls mode  [done] 
 - On-screen D-pad for mobile
 - Local top-5 leaderboard
 
