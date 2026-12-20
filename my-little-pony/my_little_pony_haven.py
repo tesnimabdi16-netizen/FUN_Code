@@ -7,7 +7,6 @@ import math
 # ===========================================================
 # MY LITTLE PONY HAVEN - LUNA'S WORLD
 # A cozy horse-care game made with Python and Pygame.
-# ============================================================
 
 pygame.init()
 
